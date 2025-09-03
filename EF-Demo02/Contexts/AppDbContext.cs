@@ -52,6 +52,8 @@ namespace EF_Demo02.Contexts
                 .HasForeignKey(e => e.WorkForId);
 
 
+            modelBuilder.Entity<StudentCourse>().HasKey(sc => new { sc.CourseId, sc.StudentId });
+
             #endregion
             // modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
@@ -60,5 +62,7 @@ namespace EF_Demo02.Contexts
 
         public DbSet<Employee> Employees { get; set; }
         public DbSet<Department> Departments { get; set; }
+        public DbSet<Student> Students { get; set; }
+        public DbSet<Course> Courses { get; set; }
     }
 }
