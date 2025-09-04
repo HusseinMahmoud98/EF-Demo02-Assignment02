@@ -14,7 +14,7 @@ namespace Assignment01.Entities
         #region 1. By Convention, 3. By Fluent Api, 4. ByConfiguration
         public int Id { get; set; }
         public string? Name { get; set; }
-        public int Inst_Id { get; set; }
+        public int? Inst_Id { get; set; }
         public DateTime HirigDate { get; set; } = DateTime.Now;
 
         public List<Student> Students { get; set; }

@@ -29,7 +29,10 @@ namespace Assignment01.Configuration
 
             builder.HasOne(i => i.Department)
                 .WithMany(d => d.Instructors)
-                .HasForeignKey(i => i.Dept_Id);
+                .HasForeignKey(i => i.Dept_Id)
+                .IsRequired(false);
+
+
         }
     }
 }

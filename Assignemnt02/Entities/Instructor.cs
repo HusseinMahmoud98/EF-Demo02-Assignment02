@@ -18,7 +18,7 @@ namespace Assignment01.Entities
         public double Salary { get; set; }
         public string? Address { get; set; }
         public int? HoureRate { get; set; }
-        public int Dept_Id { get; set; }
+        public int? Dept_Id { get; set; }
         public Department Department { get; set; }
         public Department DeptManager { get; set; } 
         public List<Course_Inst> Crs_Ins { get; set; }

@@ -27,7 +27,7 @@ namespace Assignment01.Configuration
                 .HasColumnName("St_Address");
 
             builder.Property(s => s.Dept_Id)
-                .IsRequired();
+                .IsRequired(false);
 
             builder.HasOne(s => s.department)
                 .WithMany(d => d.Students)

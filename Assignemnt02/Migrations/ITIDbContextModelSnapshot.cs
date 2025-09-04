@@ -84,7 +84,7 @@ namespace Assignemnt02.Migrations
                         .HasColumnType("datetime2")
                         .HasDefaultValueSql("GETDATE()");
 
-                    b.Property<int>("Inst_Id")
+                    b.Property<int?>("Inst_Id")
                         .HasColumnType("int");
 
                     b.Property<string>("Name")
@@ -96,7 +96,8 @@ namespace Assignemnt02.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("Inst_Id")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[Inst_Id] IS NOT NULL");
 
                     b.ToTable("Departments", "dbo");
                 });
@@ -115,7 +116,7 @@ namespace Assignemnt02.Migrations
                     b.Property<decimal?>("Bonus")
                         .HasColumnType("money");
 
-                    b.Property<int>("Dept_Id")
+                    b.Property<int?>("Dept_Id")
                         .HasColumnType("int");
 
                     b.Property<int?>("HoureRate")
@@ -170,7 +171,7 @@ namespace Assignemnt02.Migrations
                     b.Property<int>("Age")
                         .HasColumnType("int");
 
-                    b.Property<int>("Dept_Id")
+                    b.Property<int?>("Dept_Id")
                         .HasColumnType("int");
 
                     b.Property<string>("FName")
@@ -240,8 +241,7 @@ namespace Assignemnt02.Migrations
                     b.HasOne("Assignment01.Entities.Instructor", "Manager")
                         .WithOne("DeptManager")
                         .HasForeignKey("Assignment01.Entities.Department", "Inst_Id")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.Navigation("Manager");
                 });
@@ -250,9 +250,7 @@ namespace Assignemnt02.Migrations
                 {
                     b.HasOne("Assignment01.Entities.Department", "Department")
                         .WithMany("Instructors")
-                        .HasForeignKey("Dept_Id")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("Dept_Id");
 
                     b.Navigation("Department");
                 });
@@ -280,9 +278,7 @@ namespace Assignemnt02.Migrations
                 {
                     b.HasOne("Assignment01.Entities.Department", "department")
                         .WithMany("Students")
-                        .HasForeignKey("Dept_Id")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("Dept_Id");
 
                     b.Navigation("department");
                 });

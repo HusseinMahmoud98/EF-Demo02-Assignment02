@@ -17,7 +17,7 @@ namespace Assignment01.Entities
         public string? LName { get; set; }
         public string? Address { get; set; }
         public int Age { get; set; }
-        public int Dept_Id { get; set; }
+        public int? Dept_Id { get; set; }
         public Department department { get; set; }
 
         public List<Stud_Course> St_Crs { get; set; }

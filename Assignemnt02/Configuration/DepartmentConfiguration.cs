@@ -29,6 +29,10 @@ namespace Assignment01.Configuration
                 .HasForeignKey<Department>(d => d.Inst_Id)
                 .OnDelete(DeleteBehavior.NoAction);
 
+            builder.Property(d => d.Inst_Id)
+                .IsRequired(false);
+                
+
             
         }
     }
